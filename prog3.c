@@ -1,21 +1,27 @@
 #include <stdio.h>
 
-void odd(int a[], int n)
-{
-    for (int i = 0; i < n; i++)
-        if (a[i] % 2 != 0)
-            printf("%d ", a[i]);
-}
-
 int main()
 {
-    int n, a[50];
-    scanf("%d", &n);
 
-    for (int i = 0; i < n; i++)
+    int size;
+
+    printf("Enter the array size: ");
+    scanf("%d", &size);
+
+    int a[size];
+
+    for (int i = 0; i < size; i++)
+    {
+        printf("A[%d] = ", i);
         scanf("%d", &a[i]);
-
-    odd(a, n);
+    }
+    for (int i = 0; i < size; i++)
+    {
+        if (a[i] % 2 == 1)
+        {
+            printf("odd elements are %d ", a[i]);
+        }
+    }
 
     return 0;
 }

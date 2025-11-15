@@ -2,17 +2,30 @@
 
 int main()
 {
-    int n, a[50], *p;
-    scanf("%d", &n);
 
-    for (int i = 0; i < n; i++)
+    int size;
+
+    printf("Enter the array size: ");
+    scanf("%d", &size);
+
+    int a[size];
+    int *p[size];
+
+    for (int i = 0; i < size; i++)
+    {
+        printf("A[%d] = ", i);
         scanf("%d", &a[i]);
 
-    p = a;
+        p[i] = &a[i];
+    }
 
-    for (int i = 0; i < n; i++)
-        if (*(p + i) % 2 == 0)
-            printf("%d ", *(p + i));
+    for (int i = 0; i < size; i++)
+    {
+        if (*p[i] % 2 == 0)
+        {
+            printf("Even number are: %d ", *p[i]);
+        }
+    }
 
     return 0;
 }
